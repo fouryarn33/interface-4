@@ -3,493 +3,595 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Security Core | Cyber Interface</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<title>Project Title</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg-deep:   #0a0c0f;
-  --bg-mid:    #12161b;
-  --alert:     #ff3355;
-  --secure:    #33ff99;
-  --firewall:  #3399ff;
-  --threat:    #ffaa33;
-  --text:      #ffffff;
-  --dim:       rgba(255,255,255,0.7);
+  --bg-deep:  #0c0008;
+  --rose:     #e0228a;
+  --rose2:    #ff4db3;
+  --magenta:  #aa0066;
+  --gold:     #ffd700;
+  --gold2:    #ffaa00;
+  --champagne:#ffe8a0;
+  --text:     #ffffff;
+  --dim:      rgba(255,255,255,0.62);
 }
 
 html, body {
   width: 100%; height: 100%;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
   background: var(--bg-deep);
   color: var(--text);
   overflow-x: hidden;
 }
 
+/* ── HERO ── */
 .hero {
   min-height: 100vh;
   position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: radial-gradient(circle at 20% 30%, #1a1f2a, #0a0c0f);
+  background: linear-gradient(160deg, #180310 0%, #0e0208 40%, #08010a 100%);
 }
 
-/* Binary rain background */
-.binary-bg {
-  position: absolute;
-  inset: 0;
-  color: rgba(51, 153, 255, 0.05);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 1.2rem;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  pointer-events: none;
+/* ── BLOBS ── */
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+.blob-tl {
+  width: 520px; height: 420px;
+  background: radial-gradient(circle, rgba(160,20,100,0.5), transparent 70%);
+  top: -120px; left: -100px;
+}
+.blob-tr {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(80,0,50,0.65), transparent 70%);
+  top: -60px; right: -60px;
+}
+.blob-center {
+  width: 720px; height: 520px;
+  background: radial-gradient(circle, rgba(200,30,120,0.18), transparent 65%);
+  top: 12%; left: 32%;
+  transform: translateX(-50%);
+  animation: pulse 8s ease-in-out infinite;
+}
+.blob-gold {
+  width: 400px; height: 300px;
+  background: radial-gradient(circle, rgba(255,200,0,0.14), transparent 70%);
+  bottom: 0; right: 0;
+}
+@keyframes pulse {
+  0%,100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.08); }
 }
 
-.binary-bg span {
-  position: absolute;
-  animation: binaryRain 15s linear infinite;
-}
-
-@keyframes binaryRain {
-  from { transform: translateY(-100vh); }
-  to { transform: translateY(100vh); }
-}
-
+/* ── NAV ── */
 nav {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 60px;
-  background: rgba(10, 12, 15, 0.9);
-  border-bottom: 1px solid var(--firewall);
-  box-shadow: 0 0 30px rgba(51, 153, 255, 0.2);
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 60px;
 }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 700;
-  font-size: 1.2rem;
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; color: #fff;
 }
-
 .logo-icon {
-  width: 30px;
-  height: 30px;
-  border: 2px solid var(--firewall);
-  position: relative;
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  border-radius: 5px; flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(220,40,140,0.5);
+}
+.nav-links { display: flex; gap: 38px; list-style: none; }
+.nav-links a {
+  text-decoration: none; font-size: 0.95rem; font-weight: 600;
+  color: var(--dim); transition: color 0.2s; position: relative;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a.active { color: #fff; }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: -5px; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--rose2), var(--gold)); border-radius: 2px;
 }
 
-.logo-icon::before {
+/* ── BUTTONS ── */
+.btn {
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+  border: none; border-radius: 50px; padding: 13px 30px;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 0.02em;
+}
+.btn:active { transform: scale(0.96); }
+.btn-rose {
+  background: linear-gradient(135deg, var(--rose), var(--magenta));
+  color: #fff; box-shadow: 0 6px 28px rgba(220,40,140,0.5);
+}
+.btn-rose:hover { box-shadow: 0 8px 38px rgba(220,40,140,0.75); transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: #fff;
+  border: 2px solid rgba(255,255,255,0.28); padding: 11px 28px;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.5); }
+
+/* ── CONTENT ── */
+.content {
+  position: relative; z-index: 5; flex: 1;
+  display: flex; align-items: center;
+  padding: 20px 60px 0; gap: 60px;
+}
+
+/* ── COPY ── */
+.copy { flex: 0 0 400px; max-width: 400px; }
+.copy h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+  line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px;
+}
+.copy h1 .hl {
+  background: linear-gradient(135deg, var(--rose2), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.copy p { color: var(--dim); font-size: 0.95rem; line-height: 1.75; margin-bottom: 36px; max-width: 340px; }
+.cta-row { display: flex; gap: 14px; align-items: center; }
+
+/* ── VISUAL ── */
+.visual {
+  flex: 1; position: relative; height: 500px;
+  display: flex; align-items: center; justify-content: center;
+  perspective: 1200px;
+}
+
+/* ── 3D SCENE ── */
+.scene-3d {
+  position: relative; width: 500px; height: 400px;
+  transform-style: preserve-3d;
+  animation: rotate3D 12s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes rotate3D {
+  0%,100% { transform: rotateY(0deg)   rotateX(5deg); }
+  25%     { transform: rotateY(15deg)  rotateX(8deg); }
+  50%     { transform: rotateY(0deg)   rotateX(15deg); }
+  75%     { transform: rotateY(-15deg) rotateX(8deg); }
+}
+
+/* ── BG CUBES ── */
+.cube-bg { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; }
+.cube-bg span {
+  position: absolute; width: 60px; height: 60px;
+  background: linear-gradient(135deg, rgba(180,20,100,0.25), rgba(220,30,140,0.12));
+  border: 1px solid rgba(220,40,140,0.15);
+  transform-style: preserve-3d; animation: cubeFloat 8s infinite;
+}
+.cube-bg span:nth-child(1) { top: 20px; left: 100px; transform: translateZ(-100px) rotateX(20deg) rotateY(30deg); animation-delay: -2s; }
+.cube-bg span:nth-child(2) { bottom: 50px; right: 80px; width: 80px; height: 80px; transform: translateZ(-150px) rotateX(-15deg) rotateY(45deg); animation-delay: -4s; }
+.cube-bg span:nth-child(3) { top: 150px; right: 150px; width: 40px; height: 40px; transform: translateZ(-200px) rotateX(40deg) rotateY(20deg); animation-delay: -1s; }
+@keyframes cubeFloat {
+  0%,100% { transform: translateZ(-100px) rotateX(20deg) rotateY(30deg) translateY(0); }
+  50%     { transform: translateZ(-100px) rotateX(25deg) rotateY(35deg) translateY(-20px); }
+}
+
+/* ── GLOWING RINGS ── */
+.ring-3d { position: absolute; border-radius: 50%; transform-style: preserve-3d; animation: ringRotate 10s infinite linear; }
+.ring-3d.ring1 {
+  width: 300px; height: 300px; top: 50px; left: 100px;
+  border: 2px solid rgba(220,40,140,0.2);
+  transform: translateZ(-50px) rotateX(75deg) rotateY(10deg);
+}
+.ring-3d.ring2 {
+  width: 200px; height: 200px; top: 100px; left: 150px;
+  border: 3px solid rgba(255,210,0,0.22);
+  transform: translateZ(0px) rotateX(60deg) rotateY(-15deg);
+  animation-direction: reverse;
+}
+@keyframes ringRotate {
+  from { transform: translateZ(-50px) rotateX(75deg) rotateY(0deg); }
+  to   { transform: translateZ(-50px) rotateX(75deg) rotateY(360deg); }
+}
+
+/* ── CARD STACK ── */
+.card-stack { position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; }
+
+/* Platform */
+.platform {
+  position: absolute; width: 320px; height: 40px; bottom: 40px; left: 90px;
+  background: linear-gradient(180deg, rgba(200,40,120,0.22), rgba(120,10,70,0.42));
+  border: 1px solid rgba(220,40,140,0.38);
+  transform: translateZ(-30px) rotateX(90deg);
+  border-radius: 20px; box-shadow: 0 0 30px rgba(200,30,120,0.22);
+  backdrop-filter: blur(5px);
+}
+
+/* ── 3D CROWN + PYRAMID ── */
+.crown-wrap {
+  position: absolute;
+  top: 30px; left: 155px;
+  transform-style: preserve-3d;
+  animation: crownHover 6s ease-in-out infinite;
+}
+@keyframes crownHover {
+  0%,100% { transform: translateZ(50px) translateY(0) rotateY(0deg); }
+  50%      { transform: translateZ(65px) translateY(-20px) rotateY(5deg); }
+}
+
+/* Crown base ring */
+.crown-base {
+  width: 130px; height: 26px;
+  background: linear-gradient(180deg, var(--gold), var(--gold2));
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  box-shadow: 0 0 24px rgba(255,215,0,0.45), inset 0 2px 6px rgba(255,255,255,0.3);
+}
+.crown-base::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent 60%);
+}
+/* Crown teeth */
+.crown-teeth {
+  position: absolute; top: -32px; left: 0; width: 100%;
+  display: flex; justify-content: space-around; align-items: flex-end;
+}
+.tooth {
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 34px solid var(--gold);
+  filter: drop-shadow(0 0 6px rgba(255,215,0,0.6));
+}
+.tooth.tall {
+  border-bottom-width: 46px;
+  border-left-width: 16px;
+  border-right-width: 16px;
+}
+/* Crown gems */
+.crown-gem {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  top: 8px;
+  box-shadow: 0 0 8px currentColor;
+  animation: gemTwinkle 2s ease-in-out infinite;
+}
+@keyframes gemTwinkle {
+  0%,100% { opacity: 0.7; transform: scale(1); }
+  50%     { opacity: 1;   transform: scale(1.3); }
+}
+.cg1 { left: 18px;  background: var(--rose2); color: var(--rose2); animation-delay: 0s; }
+.cg2 { left: 58px;  background: #00e5ff;      color: #00e5ff;      animation-delay: -0.7s; }
+.cg3 { left: 98px;  background: var(--rose2); color: var(--rose2); animation-delay: -1.4s; }
+
+/* ── JEWEL PYRAMID below crown ── */
+.pyramid-wrap {
+  position: relative;
+  margin-top: 4px;
+  transform-style: preserve-3d;
+}
+/* Pyramid faces using borders */
+.pyr-front {
+  width: 0; height: 0;
+  border-left: 65px solid transparent;
+  border-right: 65px solid transparent;
+  border-bottom: 90px solid rgba(220,40,140,0.5);
+  position: relative;
+  filter: drop-shadow(0 0 12px rgba(220,40,140,0.5));
+}
+.pyr-front::before {
   content: '';
   position: absolute;
-  inset: 4px;
-  border: 2px solid var(--secure);
+  width: 0; height: 0;
+  border-left: 55px solid transparent;
+  border-right: 55px solid transparent;
+  border-bottom: 78px solid rgba(255,215,0,0.18);
+  top: 12px; left: -55px;
+}
+.pyr-base {
+  width: 130px; height: 14px;
+  background: linear-gradient(180deg, rgba(220,40,140,0.4), rgba(140,10,80,0.6));
+  border: 1px solid rgba(220,40,140,0.35);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 16px rgba(180,20,100,0.3);
+}
+/* Pyramid glow orb */
+.pyr-orb {
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  top: 26px; left: 56px;
+  background: radial-gradient(circle at 35% 35%, #fff, var(--gold) 50%, transparent 80%);
+  box-shadow: 0 0 14px rgba(255,215,0,0.8);
+  animation: orbGlow 2s ease-in-out infinite;
+}
+@keyframes orbGlow {
+  0%,100% { opacity: 0.8; transform: scale(1); }
+  50%     { opacity: 1;   transform: scale(1.4); box-shadow: 0 0 24px rgba(255,215,0,1); }
 }
 
-.logo-icon::after {
-  content: '⏋';
+/* ── LUXURY STACKED CARDS ── */
+.card-3d {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--firewall);
-  font-size: 1.2rem;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-.nav-links a {
-  text-decoration: none;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--dim);
-  transition: 0.3s;
-  padding: 5px 10px;
-  border: 1px solid transparent;
-}
-
-.nav-links a:hover, .nav-links a.active {
-  color: var(--firewall);
-  border: 1px solid var(--firewall);
-  box-shadow: 0 0 15px rgba(51, 153, 255, 0.3);
-}
-
-.content {
-  position: relative;
-  z-index: 5;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding: 20px 60px;
-  gap: 60px;
-}
-
-.copy {
-  flex: 0 0 450px;
-}
-
-.copy h1 {
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  font-weight: 700;
-  font-family: 'IBM Plex Mono', monospace;
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.alert-text {
-  color: var(--alert);
-  text-shadow: 0 0 20px var(--alert);
-  animation: alertPulse 1s step-end infinite;
-}
-
-@keyframes alertPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-.secure-text {
-  color: var(--secure);
-  text-shadow: 0 0 20px var(--secure);
-}
-
-.copy p {
-  color: var(--dim);
-  font-size: 1rem;
-  line-height: 1.8;
-  margin-bottom: 40px;
-  max-width: 380px;
-  font-family: 'IBM Plex Mono', monospace;
-}
-
-.cta-row {
-  display: flex;
-  gap: 16px;
-}
-
-.btn {
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border: none;
-  padding: 14px 32px;
-  cursor: pointer;
-  transition: 0.3s;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.btn-primary {
-  background: transparent;
-  color: var(--secure);
-  border: 2px solid var(--secure);
-  box-shadow: 0 0 20px rgba(51, 255, 153, 0.3);
-}
-
-.btn-primary:hover {
-  background: var(--secure);
-  color: #000;
-  box-shadow: 0 0 40px var(--secure);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--alert);
-  border: 2px solid var(--alert);
-}
-
-.btn-outline:hover {
-  background: rgba(255, 51, 85, 0.2);
-  border-color: var(--alert);
-}
-
-/* 3D Security Visual */
-.visual {
-  flex: 1;
-  height: 500px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.security-scene {
-  width: 500px;
-  height: 500px;
-  position: relative;
   transform-style: preserve-3d;
-  animation: securityRotate 20s linear infinite;
+  backdrop-filter: blur(6px);
+}
+.card-3d::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 55%);
+  pointer-events: none;
+}
+.card-3d.card1 {
+  width: 230px; height: 140px; bottom: 95px; left: 55px;
+  background: linear-gradient(145deg, rgba(60,5,35,0.9), rgba(35,2,20,0.95));
+  border: 1px solid rgba(220,40,140,0.4);
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.65), 0 0 24px rgba(200,30,120,0.18);
+  transform: translateZ(60px) rotateY(8deg) rotateX(-4deg);
+  animation: c1float 6s ease-in-out infinite;
+}
+.card-3d.card2 {
+  width: 185px; height: 120px; top: 25px; right: 20px;
+  background: linear-gradient(145deg, rgba(50,35,0,0.9), rgba(30,20,0,0.95));
+  border: 1px solid rgba(255,210,0,0.35);
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.65), 0 0 22px rgba(255,200,0,0.15);
+  transform: translateZ(105px) rotateY(-10deg) rotateX(4deg);
+  animation: c2float 7s ease-in-out infinite;
+}
+.card-3d.card3 {
+  width: 160px; height: 100px; top: 165px; right: 15px;
+  background: linear-gradient(145deg, rgba(50,5,35,0.85), rgba(30,2,20,0.9));
+  border: 1px solid rgba(255,80,180,0.25);
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.6), 0 0 16px rgba(220,40,140,0.1);
+  transform: translateZ(85px) rotateY(-6deg) rotateX(6deg);
+  animation: c3float 8s ease-in-out infinite;
+}
+@keyframes c1float { 0%,100%{transform:translateZ(60px) rotateY(8deg) rotateX(-4deg) translateY(0)} 50%{transform:translateZ(75px) rotateY(12deg) rotateX(-2deg) translateY(-14px)} }
+@keyframes c2float { 0%,100%{transform:translateZ(105px) rotateY(-10deg) rotateX(4deg) translateY(0)} 50%{transform:translateZ(120px) rotateY(-14deg) rotateX(6deg) translateY(-12px)} }
+@keyframes c3float { 0%,100%{transform:translateZ(85px) rotateY(-6deg) rotateX(6deg) translateY(0)} 50%{transform:translateZ(98px) rotateY(-9deg) rotateX(8deg) translateY(-10px)} }
+
+/* Card content */
+.card-content { padding: 14px 18px; }
+.card-bar { height: 7px; border-radius: 4px; margin-bottom: 12px; }
+.cb-rose { background: linear-gradient(90deg, var(--rose2), var(--magenta)); box-shadow: 0 0 8px rgba(220,40,140,0.5); width: 70%; }
+.cb-gold { background: linear-gradient(90deg, var(--gold), var(--gold2)); box-shadow: 0 0 8px rgba(255,200,0,0.45); width: 85%; }
+.cb-mix  { background: linear-gradient(90deg, var(--rose), var(--gold)); box-shadow: 0 0 8px rgba(255,120,180,0.4); width: 55%; }
+.card-line { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-bottom: 8px; }
+.card-line.long { width: 100%; }
+.card-line.medium { width: 68%; }
+.card-line.short { width: 42%; }
+
+/* Card badge */
+.card-badge {
+  display: inline-block; font-size: 0.6rem; font-weight: 800;
+  padding: 3px 8px; border-radius: 50px; margin-bottom: 8px; letter-spacing: 0.06em;
+}
+.badge-rose { background: rgba(220,40,140,0.2); color: var(--rose2); border: 1px solid rgba(220,40,140,0.3); }
+.badge-gold { background: rgba(255,210,0,0.15); color: var(--gold); border: 1px solid rgba(255,210,0,0.3); }
+
+/* ── FLOATING ICON BADGES ── */
+.float-icon {
+  position: absolute; width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(255,200,0,0.4);
+  animation: iconFloat 4s infinite;
+}
+.float-icon.icon1 { top: 48px; right: 105px; transform: translateZ(80px) rotate(15deg); animation-delay: -1s; }
+.float-icon.icon2 {
+  bottom: 115px; left: 38px; transform: translateZ(100px) rotate(-10deg);
+  background: linear-gradient(135deg, var(--rose), var(--magenta));
+  box-shadow: 0 10px 30px rgba(220,40,140,0.45); animation-delay: -2s;
+}
+.float-icon.icon3 {
+  top: 190px; right: 38px; transform: translateZ(125px) rotate(22deg);
+  background: linear-gradient(135deg, #aa00ff, #660099);
+  box-shadow: 0 10px 30px rgba(160,0,220,0.4); animation-delay: -3s;
+}
+@keyframes iconFloat {
+  0%,100% { transform: translateZ(80px) rotate(15deg) translateY(0); }
+  50%     { transform: translateZ(95px) rotate(20deg) translateY(-16px); }
 }
 
-@keyframes securityRotate {
-  from { transform: rotateY(0deg) rotateX(5deg); }
-  to { transform: rotateY(360deg) rotateX(5deg); }
+/* ── GLASS SPHERE ── */
+.sphere-3d {
+  position: absolute; width: 80px; height: 80px;
+  top: 145px; right: 140px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(220,40,140,0.3) 50%, transparent 70%);
+  border-radius: 50%; transform: translateZ(150px);
+  box-shadow: 0 0 40px rgba(220,40,140,0.5);
+  backdrop-filter: blur(5px);
+  animation: spherePulse 4s infinite;
+}
+@keyframes spherePulse {
+  0%,100% { transform: translateZ(150px) scale(1);   opacity: 0.85; }
+  50%     { transform: translateZ(180px) scale(1.2); opacity: 1; }
 }
 
-/* Firewall shield */
-.shield {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 200px;
-  height: 200px;
-  transform: translate(-50%, -50%);
-  border: 3px solid var(--firewall);
-  border-radius: 50%;
-  box-shadow: 0 0 60px var(--firewall);
-  animation: shieldPulse 2s ease-in-out infinite;
+/* ── GOLD PARTICLES ── */
+.particle { position: absolute; border-radius: 50%; transform-style: preserve-3d; animation: particleFloat 3s infinite; }
+.particle:nth-child(1) { width:7px; height:7px; background:var(--gold);     top:30px;  left:200px; transform:translateZ(150px); animation-delay:0s;    box-shadow:0 0 9px var(--gold); }
+.particle:nth-child(2) { width:5px; height:5px; background:var(--rose2);    top:300px; left:300px; transform:translateZ(80px);  animation-delay:-1s;   box-shadow:0 0 7px var(--rose2); }
+.particle:nth-child(3) { width:6px; height:6px; background:var(--champagne);top:150px; left:350px; transform:translateZ(200px); animation-delay:-2s;   box-shadow:0 0 8px var(--champagne); }
+.particle:nth-child(4) { width:4px; height:4px; background:var(--gold2);    top:250px; left:100px; transform:translateZ(120px); animation-delay:-1.5s; box-shadow:0 0 6px var(--gold2); }
+.particle:nth-child(5) { width:7px; height:7px; background:var(--gold);     top:80px;  left:280px; transform:translateZ(180px); animation-delay:-0.5s; box-shadow:0 0 9px var(--gold); }
+@keyframes particleFloat {
+  0%,100% { transform: translateZ(150px) translateY(0);    opacity: 1; }
+  50%     { transform: translateZ(200px) translateY(-22px); opacity: 0.4; }
 }
 
-@keyframes shieldPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+/* ── 3D TEXT ── */
+.text-3d { position: absolute; font-weight: 900; transform-style: preserve-3d; animation: text3DFloat 5s infinite; }
+.text-3d.text1 {
+  top: 240px; left: 185px; font-size: 2.4rem;
+  color: var(--gold); text-shadow: 0 0 28px rgba(255,215,0,0.7);
+  transform: translateZ(200px) rotateY(15deg);
+}
+.text-3d.text2 {
+  top: 72px; right: 180px; font-size: 2rem;
+  color: var(--rose2); text-shadow: 0 0 22px rgba(255,80,180,0.6);
+  transform: translateZ(120px) rotateY(-10deg);
+  animation-delay: -2s;
+}
+@keyframes text3DFloat {
+  0%,100% { transform: translateZ(200px) rotateY(15deg) translateY(0); }
+  50%     { transform: translateZ(220px) rotateY(20deg) translateY(-16px); }
 }
 
-/* Data packets */
-.packet {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  background: var(--secure);
-  border-radius: 50%;
-  box-shadow: 0 0 20px var(--secure);
-  animation: packetFly 3s linear infinite;
+/* ── WAVES ── */
+.waves { position: absolute; bottom: 0; left: 0; right: 0; height: 200px; overflow: hidden; pointer-events: none; z-index: 2; }
+.waves svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
+
+/* ── READ MORE ── */
+.read-more {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--dim); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+  cursor: pointer; transition: color 0.2s;
+  animation: bounce 2.5s ease-in-out infinite;
 }
-
-@keyframes packetFly {
-  from { transform: translateZ(-200px) translateY(-100px); opacity: 1; }
-  to { transform: translateZ(200px) translateY(100px); opacity: 0; }
+.read-more:hover { color: var(--gold); }
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%     { transform: translateX(-50%) translateY(6px); }
 }
+.read-more svg { opacity: 0.6; }
 
-/* Threats */
-.threat {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  background: var(--alert);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-  box-shadow: 0 0 30px var(--alert);
-  animation: threatFloat 4s ease-in-out infinite;
-}
-
-@keyframes threatFloat {
-  0%, 100% { transform: translateZ(100px) rotate(0deg); }
-  50% { transform: translateZ(150px) rotate(180deg); }
-}
-
-/* Firewall layers */
-.layer-wall {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border: 2px solid var(--firewall);
-  border-radius: 50%;
-  transform-style: preserve-3d;
-}
-
-.layer-1 { width: 300px; height: 300px; transform: translate(-50%, -50%) rotateX(80deg); animation: layerSpin 8s linear infinite; }
-.layer-2 { width: 400px; height: 400px; transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg); animation: layerSpin 12s reverse infinite; }
-.layer-3 { width: 500px; height: 500px; transform: translate(-50%, -50%) rotateX(45deg) rotateY(45deg); animation: layerSpin 16s infinite; }
-
-@keyframes layerSpin {
-  from { transform: translate(-50%, -50%) rotateX(80deg) rotateY(0deg); }
-  to { transform: translate(-50%, -50%) rotateX(80deg) rotateY(360deg); }
-}
-
-/* Security metrics */
-.monitor-panel {
-  position: absolute;
-  top: 40px;
-  left: 40px;
-  z-index: 20;
-  background: rgba(10, 12, 15, 0.9);
-  border: 1px solid var(--firewall);
-  padding: 20px;
-  font-family: 'IBM Plex Mono', monospace;
-}
-
-.monitor-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 10px;
-  font-size: 0.8rem;
-}
-
-.monitor-label {
-  color: var(--dim);
-}
-
-.monitor-value {
-  color: var(--secure);
-  font-weight: 700;
-}
-
-.monitor-value.alert {
-  color: var(--alert);
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-/* Responsive */
-@media (max-width: 1000px) {
-  nav { padding: 20px 30px; }
-  .content { flex-direction: column; padding: 20px 30px; }
+@media (max-width: 900px) {
+  nav { padding: 20px 28px; }
+  .content { flex-direction: column; padding: 30px 28px 0; align-items: flex-start; }
   .copy { max-width: 100%; flex: unset; }
   .visual { width: 100%; height: 400px; }
-  .security-scene { transform: scale(0.7); }
+  .scene-3d { transform: scale(0.7); }
 }
+@media (max-width: 600px) { .scene-3d { transform: scale(0.5); } }
 </style>
 </head>
 <body>
 <section class="hero">
-  <!-- Binary rain -->
-  <div class="binary-bg" id="binaryBg"></div>
 
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-tr"></div>
+  <div class="blob blob-center"></div>
+  <div class="blob blob-gold"></div>
+
+  <!-- NAV -->
   <nav>
-    <div class="logo">
-      <div class="logo-icon"></div>
-      SECURE<span style="color: var(--firewall);">CORE</span>
-    </div>
+    <div class="nav-logo"><div class="logo-icon"></div>Project Title</div>
     <ul class="nav-links">
-      <li><a href="#" class="active">>FIREWALL</a></li>
-      <li><a href="#">>THREATS</a></li>
-      <li><a href="#">>LOGS</a></li>
-      <li><a href="#">>CONFIG</a></li>
+      <li><a href="#" class="active">Nav Link 1</a></li>
+      <li><a href="#">Nav Link 2</a></li>
+      <li><a href="#">Nav Link 3</a></li>
+      <li><a href="#">Nav Link 4</a></li>
     </ul>
   </nav>
 
+  <!-- CONTENT -->
   <div class="content">
+
+    <!-- LEFT COPY -->
     <div class="copy">
-      <h1>
-        <span class="alert-text">ACTIVE</span><br>
-        <span class="secure-text">PROTECTION</span><br>
-        PROTOCOL
-      </h1>
-      <p>// Real-time threat detection and mitigation. 99.99% of attacks blocked. Zero trust architecture enabled.</p>
+      <h1>Enter <span class="hl">Text</span><br>Here Now</h1>
+      <p>Enter Info</p>
       <div class="cta-row">
-        <button class="btn btn-primary">SCAN SYSTEM</button>
-        <button class="btn btn-outline">VIEW THREATS</button>
+        <button class="btn btn-rose">Button 1</button>
+        <button class="btn btn-outline">Button 2</button>
       </div>
     </div>
 
+    <!-- RIGHT 3D VISUAL -->
     <div class="visual">
-      <div class="security-scene" id="securityScene">
-        <!-- Shield core -->
-        <div class="shield"></div>
-        
-        <!-- Firewall layers -->
-        <div class="layer-wall layer-1"></div>
-        <div class="layer-wall layer-2"></div>
-        <div class="layer-wall layer-3"></div>
+      <div class="scene-3d">
+
+        <!-- BG cubes -->
+        <div class="cube-bg"><span></span><span></span><span></span></div>
+
+        <!-- Glowing rings -->
+        <div class="ring-3d ring1"></div>
+        <div class="ring-3d ring2"></div>
+
+        <div class="card-stack">
+          <div class="platform"></div>
+
+          <!-- ── 3D CROWN + PYRAMID ── -->
+          <div class="crown-wrap">
+            <div class="crown-teeth">
+              <div class="tooth"></div>
+              <div class="tooth tall"></div>
+              <div class="tooth"></div>
+              <div class="tooth tall"></div>
+              <div class="tooth"></div>
+            </div>
+            <div class="crown-base">
+              <div class="crown-gem cg1"></div>
+              <div class="crown-gem cg2"></div>
+              <div class="crown-gem cg3"></div>
+            </div>
+            <div class="pyramid-wrap">
+              <div class="pyr-front">
+                <div class="pyr-orb"></div>
+              </div>
+              <div class="pyr-base"></div>
+            </div>
+          </div>
+
+          <!-- Luxury stacked cards -->
+          <div class="card-3d card1">
+            <div class="card-content">
+              <div class="card-badge badge-rose">Enter Info</div>
+              <div class="card-bar cb-rose"></div>
+              <div class="card-line long"></div>
+              <div class="card-line medium"></div>
+            </div>
+          </div>
+          <div class="card-3d card2">
+            <div class="card-content">
+              <div class="card-badge badge-gold">Enter Info</div>
+              <div class="card-bar cb-gold"></div>
+              <div class="card-line long"></div>
+            </div>
+          </div>
+          <div class="card-3d card3">
+            <div class="card-content">
+              <div class="card-bar cb-mix"></div>
+              <div class="card-line medium"></div>
+              <div class="card-line short"></div>
+            </div>
+          </div>
+
+          <!-- Floating icon badges -->
+          <div class="float-icon icon1">👑</div>
+          <div class="float-icon icon2">💎</div>
+          <div class="float-icon icon3">✦</div>
+
+          <!-- Glass sphere -->
+          <div class="sphere-3d"></div>
+
+          <!-- 3D text -->
+          <div class="text-3d text1">Enter</div>
+          <div class="text-3d text2">Info</div>
+
+          <!-- Gold particles -->
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+        </div>
       </div>
     </div>
+
   </div>
 
-  <!-- Monitor panel -->
-  <div class="monitor-panel">
-    <div class="monitor-line">
-      <span class="monitor-label">> THREATS_BLOCKED</span>
-      <span class="monitor-value">1,337,942</span>
-    </div>
-    <div class="monitor-line">
-      <span class="monitor-label">> ACTIVE_ATTACKS</span>
-      <span class="monitor-value alert">3</span>
-    </div>
-    <div class="monitor-line">
-      <span class="monitor-label">> FIREWALL_STATUS</span>
-      <span class="monitor-value">OPERATIONAL</span>
-    </div>
-    <div class="monitor-line">
-      <span class="monitor-label">> ENCRYPTION</span>
-      <span class="monitor-value">AES-256</span>
-    </div>
+  <!-- WAVES -->
+  <div class="waves">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,120 C200,180 400,60 600,100 C800,140 1000,60 1200,90 C1320,110 1400,80 1440,70 L1440,200 L0,200 Z" fill="rgba(35,5,20,0.6)"/>
+      <path d="M0,150 C250,100 500,170 750,130 C1000,90 1250,160 1440,120 L1440,200 L0,200 Z" fill="rgba(22,2,12,0.8)"/>
+      <path d="M0,170 C300,140 600,190 900,160 C1100,140 1300,175 1440,155 L1440,200 L0,200 Z" fill="rgba(12,0,8,0.95)"/>
+    </svg>
   </div>
 
-  <script>
-    // Binary rain background
-    const binaryBg = document.getElementById('binaryBg');
-    for (let i = 0; i < 50; i++) {
-      const span = document.createElement('span');
-      span.textContent = Math.random() > 0.5 ? '1' : '0';
-      span.style.left = Math.random() * 100 + '%';
-      span.style.animationDelay = Math.random() * 10 + 's';
-      span.style.animationDuration = 5 + Math.random() * 10 + 's';
-      span.style.opacity = 0.1 + Math.random() * 0.2;
-      binaryBg.appendChild(span);
-    }
+  <div class="read-more">
+    read more
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none">
+      <path d="M1 1L8 9L15 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
 
-    const scene = document.getElementById('securityScene');
-
-    // Create data packets
-    for (let i = 0; i < 30; i++) {
-      const packet = document.createElement('div');
-      packet.className = 'packet';
-      
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 150;
-      
-      packet.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px, ${Math.random() * 200 - 100}px)`;
-      packet.style.animationDelay = `-${Math.random() * 3}s`;
-      packet.style.background = Math.random() > 0.7 ? 'var(--alert)' : 'var(--secure)';
-      
-      scene.appendChild(packet);
-    }
-
-    // Create threats
-    for (let i = 0; i < 8; i++) {
-      const threat = document.createElement('div');
-      threat.className = 'threat';
-      
-      const angle = (i / 8) * Math.PI * 2;
-      const radius = 200;
-      
-      threat.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px, ${Math.sin(angle * 2) * 100}px)`;
-      threat.style.animationDelay = `-${i * 0.5}s`;
-      
-      scene.appendChild(threat);
-    }
-
-    // Add floating security nodes
-    for (let i = 0; i < 20; i++) {
-      const node = document.createElement('div');
-      node.style.position = 'absolute';
-      node.style.width = '4px';
-      node.style.height = '4px';
-      node.style.background = 'var(--firewall)';
-      node.style.borderRadius = '50%';
-      node.style.boxShadow = '0 0 15px var(--firewall)';
-      
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 250;
-      
-      const x = r * Math.sin(phi) * Math.cos(theta);
-      const y = r * Math.sin(phi) * Math.sin(theta);
-      const z = r * Math.cos(phi);
-      
-      node.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
-      
-      scene.appendChild(node);
-    }
-  </script>
 </section>
 </body>
 </html>
