@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Security Core | Cyber Interface</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep:   #0a0c0f;
+  --bg-mid:    #12161b;
+  --alert:     #ff3355;
+  --secure:    #33ff99;
+  --firewall:  #3399ff;
+  --threat:    #ffaa33;
+  --text:      #ffffff;
+  --dim:       rgba(255,255,255,0.7);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 30%, #1a1f2a, #0a0c0f);
+}
+
+/* Binary rain background */
+.binary-bg {
+  position: absolute;
+  inset: 0;
+  color: rgba(51, 153, 255, 0.05);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.2rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.binary-bg span {
+  position: absolute;
+  animation: binaryRain 15s linear infinite;
+}
+
+@keyframes binaryRain {
+  from { transform: translateY(-100vh); }
+  to { transform: translateY(100vh); }
+}
+
+nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(10, 12, 15, 0.9);
+  border-bottom: 1px solid var(--firewall);
+  box-shadow: 0 0 30px rgba(51, 153, 255, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--firewall);
+  position: relative;
+}
+
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--secure);
+}
+
+.logo-icon::after {
+  content: '⏋';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--firewall);
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dim);
+  transition: 0.3s;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--firewall);
+  border: 1px solid var(--firewall);
+  box-shadow: 0 0 15px rgba(51, 153, 255, 0.3);
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20px 60px;
+  gap: 60px;
+}
+
+.copy {
+  flex: 0 0 450px;
+}
+
+.copy h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.alert-text {
+  color: var(--alert);
+  text-shadow: 0 0 20px var(--alert);
+  animation: alertPulse 1s step-end infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.secure-text {
+  color: var(--secure);
+  text-shadow: 0 0 20px var(--secure);
+}
+
+.copy p {
+  color: var(--dim);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 380px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.cta-row {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background: transparent;
+  color: var(--secure);
+  border: 2px solid var(--secure);
+  box-shadow: 0 0 20px rgba(51, 255, 153, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--secure);
+  color: #000;
+  box-shadow: 0 0 40px var(--secure);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--alert);
+  border: 2px solid var(--alert);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 51, 85, 0.2);
+  border-color: var(--alert);
+}
+
+/* 3D Security Visual */
+.visual {
+  flex: 1;
+  height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.security-scene {
+  width: 500px;
+  height: 500px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: securityRotate 20s linear infinite;
+}
+
+@keyframes securityRotate {
+  from { transform: rotateY(0deg) rotateX(5deg); }
+  to { transform: rotateY(360deg) rotateX(5deg); }
+}
+
+/* Firewall shield */
+.shield {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--firewall);
+  border-radius: 50%;
+  box-shadow: 0 0 60px var(--firewall);
+  animation: shieldPulse 2s ease-in-out infinite;
+}
+
+@keyframes shieldPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+/* Data packets */
+.packet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--secure);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--secure);
+  animation: packetFly 3s linear infinite;
+}
+
+@keyframes packetFly {
+  from { transform: translateZ(-200px) translateY(-100px); opacity: 1; }
+  to { transform: translateZ(200px) translateY(100px); opacity: 0; }
+}
+
+/* Threats */
+.threat {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: var(--alert);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  box-shadow: 0 0 30px var(--alert);
+  animation: threatFloat 4s ease-in-out infinite;
+}
+
+@keyframes threatFloat {
+  0%, 100% { transform: translateZ(100px) rotate(0deg); }
+  50% { transform: translateZ(150px) rotate(180deg); }
+}
+
+/* Firewall layers */
+.layer-wall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid var(--firewall);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.layer-1 { width: 300px; height: 300px; transform: translate(-50%, -50%) rotateX(80deg); animation: layerSpin 8s linear infinite; }
+.layer-2 { width: 400px; height: 400px; transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg); animation: layerSpin 12s reverse infinite; }
+.layer-3 { width: 500px; height: 500px; transform: translate(-50%, -50%) rotateX(45deg) rotateY(45deg); animation: layerSpin 16s infinite; }
+
+@keyframes layerSpin {
+  from { transform: translate(-50%, -50%) rotateX(80deg) rotateY(0deg); }
+  to { transform: translate(-50%, -50%) rotateX(80deg) rotateY(360deg); }
+}
+
+/* Security metrics */
+.monitor-panel {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 20;
+  background: rgba(10, 12, 15, 0.9);
+  border: 1px solid var(--firewall);
+  padding: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.monitor-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+
+.monitor-label {
+  color: var(--dim);
+}
+
+.monitor-value {
+  color: var(--secure);
+  font-weight: 700;
+}
+
+.monitor-value.alert {
+  color: var(--alert);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  nav { padding: 20px 30px; }
+  .content { flex-direction: column; padding: 20px 30px; }
+  .copy { max-width: 100%; flex: unset; }
+  .visual { width: 100%; height: 400px; }
+  .security-scene { transform: scale(0.7); }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <!-- Binary rain -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-icon"></div>
+      SECURE<span style="color: var(--firewall);">CORE</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">>FIREWALL</a></li>
+      <li><a href="#">>THREATS</a></li>
+      <li><a href="#">>LOGS</a></li>
+      <li><a href="#">>CONFIG</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <div class="copy">
+      <h1>
+        <span class="alert-text">ACTIVE</span><br>
+        <span class="secure-text">PROTECTION</span><br>
+        PROTOCOL
+      </h1>
+      <p>// Real-time threat detection and mitigation. 99.99% of attacks blocked. Zero trust architecture enabled.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary">SCAN SYSTEM</button>
+        <button class="btn btn-outline">VIEW THREATS</button>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="security-scene" id="securityScene">
+        <!-- Shield core -->
+        <div class="shield"></div>
+        
+        <!-- Firewall layers -->
+        <div class="layer-wall layer-1"></div>
+        <div class="layer-wall layer-2"></div>
+        <div class="layer-wall layer-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monitor panel -->
+  <div class="monitor-panel">
+    <div class="monitor-line">
+      <span class="monitor-label">> THREATS_BLOCKED</span>
+      <span class="monitor-value">1,337,942</span>
+    </div>
+    <div class="monitor-line">
+      <span class="monitor-label">> ACTIVE_ATTACKS</span>
+      <span class="monitor-value alert">3</span>
+    </div>
+    <div class="monitor-line">
+      <span class="monitor-label">> FIREWALL_STATUS</span>
+      <span class="monitor-value">OPERATIONAL</span>
+    </div>
+    <div class="monitor-line">
+      <span class="monitor-label">> ENCRYPTION</span>
+      <span class="monitor-value">AES-256</span>
+    </div>
+  </div>
+
+  <script>
+    // Binary rain background
+    const binaryBg = document.getElementById('binaryBg');
+    for (let i = 0; i < 50; i++) {
+      const span = document.createElement('span');
+      span.textContent = Math.random() > 0.5 ? '1' : '0';
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDelay = Math.random() * 10 + 's';
+      span.style.animationDuration = 5 + Math.random() * 10 + 's';
+      span.style.opacity = 0.1 + Math.random() * 0.2;
+      binaryBg.appendChild(span);
+    }
+
+    const scene = document.getElementById('securityScene');
+
+    // Create data packets
+    for (let i = 0; i < 30; i++) {
+      const packet = document.createElement('div');
+      packet.className = 'packet';
+      
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 150;
+      
+      packet.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px, ${Math.random() * 200 - 100}px)`;
+      packet.style.animationDelay = `-${Math.random() * 3}s`;
+      packet.style.background = Math.random() > 0.7 ? 'var(--alert)' : 'var(--secure)';
+      
+      scene.appendChild(packet);
+    }
+
+    // Create threats
+    for (let i = 0; i < 8; i++) {
+      const threat = document.createElement('div');
+      threat.className = 'threat';
+      
+      const angle = (i / 8) * Math.PI * 2;
+      const radius = 200;
+      
+      threat.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px, ${Math.sin(angle * 2) * 100}px)`;
+      threat.style.animationDelay = `-${i * 0.5}s`;
+      
+      scene.appendChild(threat);
+    }
+
+    // Add floating security nodes
+    for (let i = 0; i < 20; i++) {
+      const node = document.createElement('div');
+      node.style.position = 'absolute';
+      node.style.width = '4px';
+      node.style.height = '4px';
+      node.style.background = 'var(--firewall)';
+      node.style.borderRadius = '50%';
+      node.style.boxShadow = '0 0 15px var(--firewall)';
+      
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 250;
+      
+      const x = r * Math.sin(phi) * Math.cos(theta);
+      const y = r * Math.sin(phi) * Math.sin(theta);
+      const z = r * Math.cos(phi);
+      
+      node.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+      
+      scene.appendChild(node);
+    }
+  </script>
+</section>
+</body>
+</html>
